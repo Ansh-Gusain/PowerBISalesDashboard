@@ -1,153 +1,151 @@
 # Power BI Sales Dashboard
+
+An interactive **Sales Analytics Dashboard** built using Microsoft Power BI to monitor sales performance, explore customer and product trends, and analyse regional performance.
+
 <p align="center">
   <img width="1280" height="792" alt="Power BI Sales Dashboard" src="https://github.com/user-attachments/assets/83ebd6a0-c3e5-4a55-b0cb-95bf9feee7de" />
 </p>
 
-An interactive sales analytics dashboard built with **Microsoft Power BI** to explore sales performance, order trends, customer segments, products, regions, and payment behaviour. The project focuses on turning raw sales records into useful business insights through data modelling, DAX measures, and interactive report visuals.
+## Table of Contents
+
+- [Project Overview](#project-overview)
+- [Dashboard Objectives](#dashboard-objectives)
+- [Tools and Technologies](#tools-and-technologies)
+- [Dataset](#dataset)
+- [Key Metrics](#key-metrics)
+- [Data Modelling and Date Table](#data-modelling-and-date-table)
+- [Analysis Areas](#analysis-areas)
+- [Getting Started](#getting-started)
+- [Repository Structure](#repository-structure)
+- [Skills Demonstrated](#skills-demonstrated)
+- [Limitations and Notes](#limitations-and-notes)
+- [Future Improvements](#future-improvements)
+- [Author](#author)
 
 ## Project Overview
 
-The dashboard uses a sales dataset containing transaction-level information. It is designed to help users answer questions such as:
+This project transforms transaction-level sales data into an interactive report for exploring business performance. It uses Power Query for data preparation, DAX for calculations, and Power BI visuals for presenting key metrics and trends.
 
-- How much revenue has the business generated?
-- How many orders have been placed?
-- What is the average value of an order?
-- Which regions, products, and customer types contribute to sales?
-- How do discounts, promotions, returns, and shipping costs relate to sales performance?
+The report is intended as a practical sales-analysis portfolio project, demonstrating how business data can be organised and explored to support decision-making.
+
+## Dashboard Objectives
+
+The dashboard is designed to help answer questions such as:
+
+- How much sales revenue has been generated?
+- How many unique orders have been placed?
+- What is the average order value?
+- Which products, regions, and customer types contribute most to sales?
+- How are sales distributed across payment methods and promotions?
+- How do discounts, returns, and delivery information relate to sales performance?
 - How does sales performance change over time?
 
-The Power BI report file is available in this repository as **`sales.pbix`**.
-
-## Tools & Technologies
+## Tools and Technologies
 
 | Tool | Purpose |
 |---|---|
-| Microsoft Power BI Desktop | Report creation, data modelling, and visualisation |
-| Power Query | Data import and preparation |
-| DAX | Measures, calculated columns, and date calculations |
-| Data modelling | Relationships between the sales data and calendar table |
+| **Microsoft Power BI Desktop** | Report development and data visualisation |
+| **Power Query** | Data import and transformation |
+| **DAX** | Measures and date-related calculations |
+| **Data Modelling** | Relationships between sales data and the calendar table |
 
 ## Dataset
 
-The report is built around a sales table with the following fields:
+The report uses a sales table containing transaction, customer, product, and delivery information.
 
-| Column | Description |
+| Category | Columns |
 |---|---|
-| `Date` | Sales transaction date |
-| `Region` | Region associated with the sale |
-| `Product` | Product sold |
-| `Quantity` | Number of units sold |
-| `UnitPrice` | Price per unit |
-| `StoreLocation` | Store or sales location |
-| `CustomerType` | Customer segment/type |
-| `Discount` | Discount applied to the transaction |
-| `Salesperson` | Salesperson associated with the sale |
-| `Total Sales` | Total sales value recorded for the transaction |
-| `PaymentMethod` | Payment method used |
-| `Promotion` | Promotion associated with the transaction |
-| `Returned` | Indicates whether the order/product was returned |
-| `OrderID` | Unique order identifier |
-| `CustomerName` | Customer name |
-| `ShippingCost` | Shipping cost |
-| `OrderDate` | Date the order was placed |
-| `DeliveryDate` | Date the order was delivered |
-| `RegionManager` | Manager responsible for the region |
+| Transaction | `Date`, `OrderID`, `OrderDate` |
+| Product and sales | `Product`, `Quantity`, `UnitPrice`, `Total Sales`, `Discount` |
+| Geography | `Region`, `StoreLocation`, `RegionManager` |
+| Customer | `CustomerName`, `CustomerType` |
+| Sales team | `Salesperson` |
+| Payment and promotion | `PaymentMethod`, `Promotion` |
+| Returns and delivery | `Returned`, `ShippingCost`, `DeliveryDate` |
 
-> **Note:** The exact source, row count, date coverage, and refresh method are not documented in the repository. Update this section if you want to publish those details.
+> **Dataset note:** The repository currently contains the Power BI report file. The dataset source, record count, date coverage, and refresh process have not been documented.
 
-## Key Performance Indicators (KPIs)
+## Key Metrics
 
-The report includes the following core business measures:
+The dashboard's core sales measures can be defined as follows. These examples assume the table is named `Sales`.
 
-| KPI | Description |
+| Metric | Business meaning |
 |---|---|
-| **Total Sales** | Total revenue generated from sales |
-| **Total Profit** | Total profit, where the required cost/profit inputs are available in the model |
-| **Profit Margin** | Profit expressed as a percentage of sales |
-| **Total Orders** | Number of orders |
-| **Average Order Value (AOV)** | Average sales value per order |
+| **Total Sales** | Sum of recorded transaction sales |
+| **Total Orders** | Number of unique order IDs |
+| **Average Order Value (AOV)** | Average sales value per unique order |
 
-### Example DAX Measures
+### DAX Measures
 
-The following are example definitions. Adjust table and column names to match the final model and business rules.
-
+**Total Sales**
 ```dax
 Total Sales =
 SUM(Sales[Total Sales])
 ```
 
+**Total Orders**
 ```dax
 Total Orders =
 DISTINCTCOUNT(Sales[OrderID])
 ```
 
+**Average Order Value**
 ```dax
 Average Order Value =
 DIVIDE([Total Sales], [Total Orders], 0)
 ```
 
-**Profit and Profit Margin:** These measures depend on the availability and definition of cost data. If the model contains a profit column, a basic implementation is:
+> **Profit metrics:** Total Profit and Profit Margin should only be included if the model contains a valid profit or cost field. The listed dataset columns do not currently identify one.
 
-```dax
-Total Profit =
-SUM(Sales[Profit])
-```
+## Data Modelling and Date Table
 
-```dax
-Profit Margin =
-DIVIDE([Total Profit], [Total Sales], 0)
-```
+A separate calendar table supports consistent time-based analysis. The calendar table can include:
 
-If there is no profit or cost field in the dataset, do not use these example measures until a valid profit calculation is defined.
-
-## Date Table
-
-A dedicated calendar table can support consistent time-based analysis. The calendar table is generated from the minimum and maximum dates in the sales data and can include:
-
-- Date
-- Year
-- Quarter
-- Month Number
-- Month Name
-- Year-Month
-- Week Number
-- Day / weekday
+- Date, Year, Quarter
+- Month Number, Month Name, Year-Month
+- Week Number and Weekday
 - Weekend indicator
 - Month Start
 
-For accurate time-based reporting:
+Recommended modelling steps:
 
-1. Create the calendar table using the date range in the sales table.
-2. Mark it as the model's **Date table** in Power BI.
-3. Create a relationship between the calendar date and the appropriate sales date column.
-4. Sort **Month Name** by **Month Number** and **Year-Month** by a chronological sort column.
-5. Use the calendar fields in time-based visuals and slicers.
+1. Generate the calendar table using the minimum and maximum dates in the sales data.
+2. Mark it as the Date table in Power BI.
+3. Create a relationship between the calendar date and the primary sales date.
+4. Sort Month Name by Month Number and Year-Month by a chronological sort column.
+5. Use calendar fields in date-based visuals and slicers.
 
-If the model uses more than one date column (for example, `Date`, `OrderDate`, and `DeliveryDate`), choose the primary reporting date and configure additional relationships as needed.
+If the report analyses multiple date fields such as `Date`, `OrderDate`, and `DeliveryDate`, define the primary date relationship and configure additional relationships where required.
 
-## Report Analysis Areas
+## Analysis Areas
 
-The dataset supports analysis across these business dimensions:
+The available fields support analysis across the following business dimensions:
 
-- **Time:** sales by year, quarter, month, and date.
-- **Geography:** sales by region and store location.
-- **Products:** product-level sales and quantity analysis.
-- **Customers:** customer type and customer-level sales.
-- **Sales team:** salesperson and region manager performance.
-- **Payments:** distribution of orders by payment method.
-- **Promotions and discounts:** sales associated with offers and discount levels.
-- **Returns and delivery:** returned transactions, shipping costs, and order/delivery dates.
+- **Sales trends:** performance by year, quarter, month, and date.
+- **Regional performance:** sales by region and store location.
+- **Product performance:** sales and quantity by product.
+- **Customer analysis:** sales by customer and customer type.
+- **Sales team performance:** salesperson and region manager comparisons.
+- **Payment analysis:** order distribution by payment method.
+- **Promotions and discounts:** sales associated with promotions and discounts.
+- **Returns and delivery:** returned transactions, shipping costs, and delivery dates.
 
-These are analysis areas supported by the available fields; the exact visuals and page layout depend on the report inside the PBIX file.
+The exact visuals and page layout can be explored in the Power BI report.
 
-## How to Open the Project
+## Getting Started
 
-1. Download or clone this repository.
-2. Install **Microsoft Power BI Desktop**.
-3. Open the `sales.pbix` file.
-4. If Power BI prompts for a data source, configure the required source connection and refresh the data.
-5. Explore the report pages, filters, slicers, and visuals.
-6. To inspect or modify the model, open **Model view**. To edit measures, use the **Data** or **Model** view.
+### Prerequisites
+
+- Microsoft Power BI Desktop
+- Access to the data source used by the report, if Power BI requests it during refresh
+
+### Open the Report
+
+1. Clone or download this repository.
+2. Open `sales.pbix` in Power BI Desktop.
+3. If prompted, configure the required data source.
+4. Refresh the data if the source is available.
+5. Explore the report using its visuals, filters, and slicers.
 
 ### Clone the Repository
 
@@ -155,41 +153,42 @@ These are analysis areas supported by the available fields; the exact visuals an
 git clone https://github.com/Ansh-Gusain/PowerBISalesDashboard.git
 ```
 
-Then open `sales.pbix` in Power BI Desktop.
-
 ## Repository Structure
 
 ```text
 PowerBISalesDashboard/
-└── sales.pbix       # Power BI report and data model
+└── sales.pbix    # Power BI report and data model
 ```
 
 ## Skills Demonstrated
 
 - Data analysis and business KPI definition
-- Data preparation and transformation with Power Query
+- Data cleaning and transformation using Power Query
 - Data modelling and calendar table creation
 - DAX measure development
-- Time-based analysis
-- Interactive data visualisation
-- Translating sales data into business-focused analysis
+- Time-based sales analysis
+- Interactive dashboard design and data visualisation
+- Communicating business performance through data
+
+## Limitations and Notes
+
+- The repository currently provides the `sales.pbix` report; the source dataset is not separately documented.
+- Dataset provenance, row count, and date range should be added when confirmed.
+- Profit-related metrics require suitable cost or profit data and a clearly defined calculation.
+- The DAX snippets above are examples and should be aligned with the final Power BI model.
 
 ## Future Improvements
 
-Potential enhancements for a future version include:
-
-- Add a clear executive summary page with key business insights.
-- Add year-over-year and month-over-month sales comparisons.
-- Include drill-through pages for product, region, and customer analysis.
-- Add dedicated return-rate and delivery-performance KPIs.
-- Document the data source, refresh process, and data-quality checks.
-- Add screenshots of the report pages to this README.
+- Add an executive summary with key findings and business recommendations.
+- Include month-over-month and year-over-year comparisons.
+- Add drill-through pages for product, region, and customer analysis.
+- Add return-rate and delivery-performance measures.
+- Document the dataset source, data preparation steps, and refresh process.
+- Add screenshots of additional report pages.
 
 ## Author
 
 **Ansh Gusain**
 
-- GitHub: [Ansh-Gusain](https://github.com/Ansh-Gusain)
-- Project: [Power BI Sales Dashboard](https://github.com/Ansh-Gusain/PowerBISalesDashboard)
-
-
+- [GitHub Profile](https://github.com/Ansh-Gusain)
+- [Power BI Sales Dashboard Repository](https://github.com/Ansh-Gusain/PowerBISalesDashboard)
