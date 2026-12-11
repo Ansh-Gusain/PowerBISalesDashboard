@@ -18,8 +18,6 @@ An interactive **Sales Analytics Dashboard** built using Microsoft Power BI to m
 - [Getting Started](#getting-started)
 - [Repository Structure](#repository-structure)
 - [Skills Demonstrated](#skills-demonstrated)
-- [Limitations and Notes](#limitations-and-notes)
-- [Future Improvements](#future-improvements)
 - [Author](#author)
 
 ## Project Overview
@@ -157,6 +155,8 @@ git clone https://github.com/Ansh-Gusain/PowerBISalesDashboard.git
 
 ```text
 PowerBISalesDashboard/
+└── Product-Sales-Region.xlsx # The Excel Source Dataset
+└── README.md # All about the Sales Dashboard
 └── sales.pbix    # Power BI report and data model
 ```
 
@@ -170,21 +170,6 @@ PowerBISalesDashboard/
 - Interactive dashboard design and data visualisation
 - Communicating business performance through data
 
-## Limitations and Notes
-
-- The repository currently provides the `sales.pbix` report; the source dataset is not separately documented.
-- Dataset provenance, row count, and date range should be added when confirmed.
-- Profit-related metrics require suitable cost or profit data and a clearly defined calculation.
-- The DAX snippets above are examples and should be aligned with the final Power BI model.
-
-## Future Improvements
-
-- Add an executive summary with key findings and business recommendations.
-- Include month-over-month and year-over-year comparisons.
-- Add drill-through pages for product, region, and customer analysis.
-- Add return-rate and delivery-performance measures.
-- Document the dataset source, data preparation steps, and refresh process.
-- Add screenshots of additional report pages.
 
 ## Author
 
