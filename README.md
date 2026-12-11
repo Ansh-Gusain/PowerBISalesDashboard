@@ -192,3 +192,5 @@ Potential enhancements for a future version include:
 ---
 
 If you find this project useful, feel free to explore the PBIX report and share suggestions for improvement.
+<img width="772" height="478" alt="image" src="https://github.com/user-attachments/assets/5660544d-d03c-441e-9731-6d929fb08646" />
+
