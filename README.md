@@ -1,4 +1,7 @@
 # Power BI Sales Dashboard
+<p align="center">
+  <img width="1280" height="792" alt="Power BI Sales Dashboard" src="https://github.com/user-attachments/assets/83ebd6a0-c3e5-4a55-b0cb-95bf9feee7de" />
+</p>
 
 An interactive sales analytics dashboard built with **Microsoft Power BI** to explore sales performance, order trends, customer segments, products, regions, and payment behaviour. The project focuses on turning raw sales records into useful business insights through data modelling, DAX measures, and interactive report visuals.
 
@@ -189,7 +192,4 @@ Potential enhancements for a future version include:
 - GitHub: [Ansh-Gusain](https://github.com/Ansh-Gusain)
 - Project: [Power BI Sales Dashboard](https://github.com/Ansh-Gusain/PowerBISalesDashboard)
 
----
-
-<img width="1280" height="792" alt="image" src="https://github.com/user-attachments/assets/83ebd6a0-c3e5-4a55-b0cb-95bf9feee7de" />
 
